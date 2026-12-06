@@ -115,14 +115,45 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 .btn-ghost:hover { border-color: var(--text-2); }
 
 /* ---------- Hero ---------- */
-.hero { padding: 96px 0 72px; }
+.hero { padding: 40px 0 72px; }
 .eyebrow {
   display: inline-flex; align-items: center; gap: 10px;
   font: 500 13px var(--font-mono); color: var(--text-2);
   padding: 6px 12px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface);
 }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: #16a34a; box-shadow: 0 0 0 4px rgba(22, 163, 74, .15); }
-.hero h1 { font-size: clamp(40px, 7vw, 80px); font-weight: 700; margin: 28px 0 24px; max-width: 14ch; }
+.hero-grid { display: grid; grid-template-columns: 1fr auto; gap: 64px; align-items: center; }
+.hero h1 { font-size: clamp(40px, 6.4vw, 78px); font-weight: 700; margin: 28px 0 24px; }
+.hero h1 .line { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
+.hero h1 .line > span { display: inline-block; }
+
+.hero-photo { position: relative; margin: 0 24px 0 0; width: 260px; justify-self: end; will-change: transform; }
+.photo-frame { position: relative; aspect-ratio: 1; }
+.photo-ring {
+  position: absolute; inset: -12px; border-radius: 50%;
+  background: conic-gradient(from 0deg, var(--accent), var(--ai), var(--eng), var(--accent));
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+          mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  animation: spin 14s linear infinite;
+}
+.photo-disc {
+  position: absolute; inset: 0; border-radius: 50%; overflow: hidden; box-shadow: var(--shadow);
+  background:
+    radial-gradient(circle at 30% 22%, color-mix(in srgb, var(--accent) 28%, transparent), transparent 55%),
+    radial-gradient(circle at 78% 80%, color-mix(in srgb, var(--ai) 22%, transparent), transparent 55%),
+    var(--surface-2);
+}
+.photo-disc img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.04); transform-origin: 50% 80%; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.photo-badge {
+  position: absolute; left: -64px; bottom: -44px; display: flex; align-items: center; gap: 12px;
+  padding: 12px 18px 12px 14px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border);
+  box-shadow: var(--shadow); font-size: 13px; line-height: 1.35; color: var(--text-2);
+}
+.badge-num {
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px;
+  background: var(--accent-soft); color: var(--accent); font: 700 18px var(--font-head);
+}
 .hero h1 em { font-style: normal; color: var(--accent); }
 .lead { font-size: clamp(17px, 2vw, 20px); color: var(--text-2); max-width: 62ch; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
@@ -231,20 +262,31 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 
 /* Contact */
 .contact { border-top: none; }
+/* The contact card stays dark in both themes; in dark mode it gets a warm tint and border so it stands out */
 .contact-card {
+  --cc-bg: #1b1a18; --cc-fg: #faf8f5; --cc-muted: #c9c2b8; --cc-line: rgba(250, 248, 245, .28);
   text-align: center; padding: 72px 32px; border-radius: 24px;
-  background: var(--text); color: var(--bg);
+  background: var(--cc-bg); color: var(--cc-fg);
 }
-.contact-card h2 { font-size: clamp(34px, 5vw, 56px); margin: 12px 0 16px; }
-.contact-card p { color: color-mix(in srgb, var(--bg) 70%, var(--text)); max-width: 48ch; margin: 0 auto 28px; }
-.contact-card .section-num { color: var(--accent); }
+[data-theme='dark'] .contact-card {
+  --cc-line: rgba(242, 239, 234, .22);
+  background:
+    radial-gradient(600px circle at 15% 0%, rgba(251, 124, 60, .18), transparent 60%),
+    radial-gradient(600px circle at 90% 100%, rgba(167, 139, 250, .16), transparent 60%),
+    #1e1b19;
+  border: 1px solid #34302b;
+}
+.contact-card h2 { font-size: clamp(34px, 5vw, 56px); margin: 0 0 16px; color: var(--cc-fg); }
+.contact-card p { color: var(--cc-muted); max-width: 48ch; margin: 0 auto 28px; }
 .contact-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
 .contact-card .btn-primary { background: var(--accent); color: #fff; }
-.contact-card .btn-primary:hover { background: var(--bg); color: var(--text); }
-.contact-card .btn-ghost { background: transparent; color: var(--bg); border-color: color-mix(in srgb, var(--bg) 30%, transparent); }
+.contact-card .btn-primary:hover { background: var(--cc-fg); color: #1b1a18; }
+.contact-card .btn-ghost { background: transparent; color: var(--cc-fg); border-color: var(--cc-line); }
+.contact-card .btn-ghost:hover { border-color: var(--cc-fg); }
+.contact-card .btn svg { width: 16px; height: 16px; }
 .socials { display: flex; justify-content: center; flex-wrap: wrap; gap: 24px; margin-top: 32px; }
-.socials a { color: color-mix(in srgb, var(--bg) 75%, var(--text)); text-decoration: none; font-weight: 500; }
-.socials a:hover { color: var(--bg); text-decoration: underline; }
+.socials a { color: var(--cc-muted); text-decoration: none; font-weight: 500; }
+.socials a:hover { color: var(--cc-fg); text-decoration: underline; }
 
 /* Footer */
 .site-footer {
@@ -263,13 +305,100 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-/* Reveal on scroll */
-.js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
-.js .reveal.in { opacity: 1; transform: none; }
+/* ---------- Motion ---------- */
+:root { --ease-out: cubic-bezier(.16, 1, .3, 1); }
+
+/* Scroll progress bar */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 60;
+  background: linear-gradient(90deg, var(--accent), var(--ai));
+  transform-origin: 0 50%; transform: scaleX(var(--p, 0));
+}
+
+/* Hero entrance */
+.js .hero h1 .line > span { transform: translateY(110%); animation: rise 1s var(--ease-out) forwards; animation-delay: calc(var(--i) * 110ms + 120ms); }
+.js .hero .intro { opacity: 0; transform: translateY(18px); animation: fade-up .9s var(--ease-out) forwards; animation-delay: calc(var(--i) * 110ms + 120ms); }
+.js .photo-frame { opacity: 0; transform: scale(.7); animation: pop-in 1.2s var(--ease-out) .35s forwards; }
+.js .photo-disc img { animation: settle 1.8s var(--ease-out) .35s both; }
+.js .photo-badge { opacity: 0; transform: translateY(16px) scale(.94); animation: badge-in .8s var(--ease-out) 1.25s forwards, float 6s ease-in-out 2.2s infinite; }
+
+@keyframes rise { to { transform: none; } }
+@keyframes fade-up { to { opacity: 1; transform: none; } }
+@keyframes pop-in { to { opacity: 1; transform: none; } }
+@keyframes settle { from { transform: scale(1.25) translateY(8%); } to { transform: scale(1.04); } }
+@keyframes badge-in { to { opacity: 1; transform: none; } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+/* Generic reveal */
+.js .reveal {
+  opacity: 0; transform: translateY(36px); filter: blur(6px);
+  transition: opacity .9s var(--ease-out), transform .9s var(--ease-out), filter .9s var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+.js .reveal.in { opacity: 1; transform: none; filter: none; }
+.js .reveal-left { transform: translateX(-40px); }
+.js .reveal-zoom { transform: scale(.92) translateY(40px); }
+
+/* Section headings: number + title rise, rule draws across */
+.section-head::after {
+  content: ''; flex: 1; height: 1px; align-self: center; margin-left: 8px;
+  background: linear-gradient(90deg, var(--accent), var(--border) 40%);
+}
+.js .section-head .section-num, .js .section-head h2 {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity .8s var(--ease-out), transform .8s var(--ease-out);
+}
+.js .section-head h2 { transition-delay: .08s; }
+.js .section-head::after { transform: scaleX(0); transform-origin: 0 50%; transition: transform 1.4s var(--ease-out) .2s; }
+.js .section-head.in .section-num, .js .section-head.in h2 { opacity: 1; transform: none; }
+.js .section-head.in::after { transform: scaleX(1); }
+
+/* Experience: progress line that draws as you scroll */
+.timeline { position: relative; padding-left: 32px; }
+.timeline::before, .timeline::after {
+  content: ''; position: absolute; left: 6px; top: 6px; bottom: 6px; width: 2px; border-radius: 2px;
+}
+.timeline::before { background: var(--border); }
+.timeline::after { background: linear-gradient(var(--accent), var(--ai)); transform-origin: 50% 0; transform: scaleY(var(--tl, 0)); }
+.role { position: relative; }
+.role::before {
+  content: ''; position: absolute; left: -32px; top: 34px; width: 14px; height: 14px; border-radius: 50%;
+  background: var(--bg); border: 2px solid var(--muted); transition: border-color .4s, background .4s, box-shadow .4s;
+}
+.role:first-child::before { top: 6px; }
+.role.lit::before { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 0 5px var(--accent-soft); }
+
+/* Card hover: gentle tilt + accent border (pointer devices) */
+.card { position: relative; transform-style: preserve-3d; }
+.card:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .js .card.in.ready:hover { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px); }
+}
+.js .card.in.ready { transition: transform .25s ease-out, box-shadow .2s, border-color .2s; transition-delay: 0s; }
+
+/* Tech marquee */
+.marquee {
+  overflow: hidden; padding: 22px 0; border-block: 1px solid var(--border);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.marquee-track { display: flex; width: max-content; animation: marquee 38s linear infinite; }
+.marquee span { padding-right: 48px; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee span { font: 600 clamp(20px, 2.6vw, 30px) var(--font-head); color: var(--muted); white-space: nowrap; display: flex; align-items: center; gap: 48px; }
+.marquee span::after { content: '✦'; font-size: .6em; color: var(--accent); }
+@keyframes marquee { to { transform: translateX(-50%); } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .js .reveal, .js .hero .intro, .js .hero h1 .line > span, .js .photo-frame, .js .photo-disc img,
+  .js .photo-badge, .js .section-head .section-num, .js .section-head h2, .photo-ring {
+    opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important;
+    animation: none !important; transition: none !important;
+  }
+  .js .section-head::after { transform: none; transition: none; }
+  .timeline::after { transform: scaleY(1); }
+  .marquee-track { animation: none; }
   .btn:hover, .card:hover { transform: none; }
 }
 
@@ -279,17 +408,24 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
   .card-feature { grid-column: span 2; grid-template-columns: 1fr; }
   .stats, .achievements ul { grid-template-columns: repeat(2, 1fr); }
   .about-grid { grid-template-columns: 1fr; gap: 40px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+  .hero-photo { order: -1; justify-self: start; width: 170px; margin: 12px 0 0 12px; }
+  .photo-badge { left: calc(100% - 8px); bottom: 12px; white-space: nowrap; }
 }
 
 @media (max-width: 720px) {
   .container { width: min(1120px, 100% - 32px); }
   .hide-sm { display: none; }
-  .hero { padding: 64px 0 48px; }
+  .hero { padding: 28px 0 48px; }
   .stats { margin-top: 48px; }
   .section { padding: 64px 0; }
   .cards, .skills-grid { grid-template-columns: 1fr; }
   .card-feature { grid-column: auto; }
   .role { grid-template-columns: 1fr; gap: 8px; }
+  .role::before { top: 32px; }
+  .hero-photo { width: 130px; }
+  .photo-badge { padding: 8px 12px 8px 8px; gap: 8px; font-size: 12px; }
+  .badge-num { width: 36px; height: 36px; font-size: 15px; }
   .contact-card { padding: 48px 20px; }
   .site-footer { flex-direction: column; }
 
